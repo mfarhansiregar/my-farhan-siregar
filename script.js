@@ -1,11 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
-  /* =========================================================
-     1. MODE GELAP & TERANG
-  ========================================================= */
+  /* 1. Mode Gelap & Terang */
   const htmlEl = document.documentElement;
   const themeToggleBtn = document.getElementById('themeToggle');
-
   const savedTheme = localStorage.getItem('portfolio-theme');
+
   if (savedTheme) {
     htmlEl.setAttribute('data-theme', savedTheme);
   } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -14,16 +12,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', () => {
-      const currentTheme = htmlEl.getAttribute('data-theme');
-      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      const nextTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       htmlEl.setAttribute('data-theme', nextTheme);
       localStorage.setItem('portfolio-theme', nextTheme);
     });
   }
 
-  /* =========================================================
-     2. TRANSLATE INDONESIA <-> INGGRIS (ID / EN)
-  ========================================================= */
+  /* 2. Translate ID / EN */
   const translations = {
     id: {
       pageTitle: 'Portofolio — Farhan',
@@ -35,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
       availability: 'Terbuka untuk kolaborasi & PKL',
       heroEyebrow: 'Siswa SMK · Rekayasa Perangkat Lunak (RPL)',
       heroTitle: 'Merancang dan membangun web yang <em>rapi</em> dan <em>fungsional</em>.',
-      heroDesc: 'Saya Farhan, siswa kelas X jurusan Rekayasa Perangkat Lunak di SMK Madinatulquran. Fokus utama saya adalah pengembangan antarmuka web menggunakan HTML, CSS, dan JavaScript dll.',
+      heroDesc: 'Saya Farhan, siswa kelas X jurusan Rekayasa Perangkat Lunak di SMK Madinatulquran. Fokus utama saya adalah pengembangan antarmuka web menggunakan HTML, CSS, dan JavaScript.',
       btnProjects: 'Lihat Proyek',
       btnContact: 'Hubungi Saya',
       metaSchoolLabel: 'Sekolah',
@@ -123,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
       availability: 'Open for collaboration & internship',
       heroEyebrow: 'Vocational High School · Software Engineering (RPL)',
       heroTitle: 'Designing and building <em>clean</em> and <em>functional</em> websites.',
-      heroDesc: 'I am Farhan, a 10th-grade Software Engineering student at SMK Madinatulquran. My main focus is web interface development using HTML, CSS, JavaScript, and more.',
+      heroDesc: 'I am Farhan, a 10th-grade Software Engineering student at SMK Madinatulquran. My main focus is web interface development using HTML, CSS, and JavaScript.',
       btnProjects: 'View Projects',
       btnContact: 'Contact Me',
       metaSchoolLabel: 'School',
@@ -243,14 +238,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (langToggleBtn) {
     langToggleBtn.addEventListener('click', () => {
-      const nextLang = currentLang === 'id' ? 'en' : 'id';
-      applyLanguage(nextLang);
+      applyLanguage(currentLang === 'id' ? 'en' : 'id');
     });
   }
 
-  /* =========================================================
-     3. FILTER KATEGORI PROYEK
-  ========================================================= */
+  /* 3. Filter Proyek */
   const filterBtns = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
 
@@ -258,22 +250,14 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       filterBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-
       const category = btn.getAttribute('data-filter');
       projectCards.forEach((card) => {
-        const cardCat = card.getAttribute('data-category');
-        if (category === 'all' || cardCat === category) {
-          card.classList.remove('is-hidden');
-        } else {
-          card.classList.add('is-hidden');
-        }
+        card.classList.toggle('is-hidden', category !== 'all' && card.getAttribute('data-category') !== category);
       });
     });
   });
 
-  /* =========================================================
-     4. LIGHTBOX MODAL (PERBESAR GAMBAR)
-  ========================================================= */
+  /* 4. Lightbox Modal */
   const lightboxModal = document.getElementById('lightboxModal');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
@@ -284,132 +268,4 @@ document.addEventListener('DOMContentLoaded', () => {
     if (lightboxModal) lightboxModal.hidden = true;
   };
 
-  document.querySelectorAll('.zoomable-img').forEach((img) => {
-    img.addEventListener('click', () => {
-      if (!lightboxModal || !lightboxImg || !lightboxCaption) return;
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
-      lightboxCaption.textContent = img.alt;
-      lightboxModal.hidden = false;
-    });
-  });
-
-  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-  if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
-  });
-
-  /* =========================================================
-     5. FOOTER, SALIN EMAIL & FORMULIR KONTAK
-  ========================================================= */
-  const yearEl = document.getElementById('yearNow');
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
-
-  if (copyBtn && copyText) {
-    copyBtn.addEventListener('click', async () => {
-      const dict = translations[currentLang] || translations.id;
-      try {
-        await navigator.clipboard.writeText(targetEmail);
-        copyText.textContent = dict.copyEmailSuccess;
-        setTimeout(() => {
-          const latestDict = translations[currentLang] || translations.id;
-          copyText.textContent = `${latestDict.copyEmailPrefix}${targetEmail}`;
-        }, 2400);
-      } catch {
-        window.location.href = `mailto:${targetEmail}`;
-      }
-    });
-  }
-
-  const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('senderName').value.trim();
-      const message = document.getElementById('senderMessage').value.trim();
-      const subject = encodeURIComponent(`Pesan untuk Farhan dari ${name}`);
-      const body = encodeURIComponent(`Halo Farhan,\n\n${message}\n\nSalam,\n${name}`);
-      window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
-    });
-  }
-
-  /* =========================================================
-     6A. KARTU PELAJAR BOLAK-BALIK DI HERO (3D FLIP)
-  ========================================================= */
-  const studentFlipCard = document.getElementById('studentFlipCard');
-  if (studentFlipCard) {
-    const toggleStudentFlip = () => {
-      const flipped = studentFlipCard.classList.toggle('is-flipped');
-      studentFlipCard.setAttribute('aria-pressed', String(flipped));
-    };
-
-    studentFlipCard.addEventListener('click', (e) => {
-      if (e.target.closest('a')) return;
-      toggleStudentFlip();
-    });
-
-    studentFlipCard.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleStudentFlip();
-      }
-    });
-  }
-
-  /* =========================================================
-     6B. KARTU MEMBER BOLAK-BALIK DI KONTAK (3D FLIP)
-  ========================================================= */
-  const memberFlipCard = document.getElementById('memberFlipCard');
-  if (memberFlipCard) {
-    const toggleFlip = () => {
-      const flipped = memberFlipCard.classList.toggle('is-flipped');
-      memberFlipCard.setAttribute('aria-pressed', String(flipped));
-    };
-
-    memberFlipCard.addEventListener('click', (e) => {
-      if (e.target.closest('a')) return;
-      toggleFlip();
-    });
-
-    memberFlipCard.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleFlip();
-      }
-    });
-
-    memberFlipCard.addEventListener('pointermove', (e) => {
-      const rect = memberFlipCard.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      memberFlipCard.style.setProperty('--m-glare-x', `${x.toFixed(1)}%`);
-      memberFlipCard.style.setProperty('--m-glare-y', `${y.toFixed(1)}%`);
-    });
-  }
-
-  /* =========================================================
-     7. EFEK CAHAYA CURSOR
-  ========================================================= */
-  let targetMouseX = window.innerWidth * 0.5;
-  let targetMouseY = window.innerHeight * 0.3;
-  let currentMouseX = targetMouseX;
-  let currentMouseY = targetMouseY;
-
-  window.addEventListener('pointermove', (e) => {
-    targetMouseX = e.clientX;
-    targetMouseY = e.clientY;
-  }, { passive: true });
-
-  function animate() {
-    currentMouseX += (targetMouseX - currentMouseX) * 0.12;
-    currentMouseY += (targetMouseY - currentMouseY) * 0.12;
-    htmlEl.style.setProperty('--mouse-x', `${currentMouseX.toFixed(1)}px`);
-    htmlEl.style.setProperty('--mouse-y', `${currentMouseY.toFixed(1)}px`);
-    requestAnimationFrame(animate);
-  }
-
-  requestAnimationFrame(animate);
-});
+  document.querySelectorAll('.zoomable-img').forEach
