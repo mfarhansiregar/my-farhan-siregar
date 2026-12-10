@@ -64,7 +64,7 @@
   </header>
 
   <main id="top">
-    <!-- Hero & Kartu Pelajar -->
+    <!-- Hero & Kartu Pelajar Bolak-Balik -->
     <section class="hero-section">
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -189,85 +189,98 @@
           </div>
         </div>
 
-        <!-- Kartu Pelajar Interaktif -->
-        <div class="lanyard-stage" id="lanyardStage" aria-label="Kartu identitas pelajar Farhan">
-          <div class="anchor-mount" aria-hidden="true">
-            <div class="anchor-screw"></div>
-          </div>
+        <!-- Kartu Pelajar 3D Bolak-Balik (Selalu di Samping pada HP, iPad, & Desktop) -->
+        <div class="hero-card-col">
+          <div class="student-flip-stage" id="studentFlipStage">
+            <div
+              class="student-flip-card"
+              id="studentFlipCard"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              aria-label="Kartu Pelajar Farhan. Klik untuk membalik kartu."
+            >
+              <!-- SISI DEPAN: Foto & Identitas Utama -->
+              <article class="student-face student-front">
+                <div class="card-glare" aria-hidden="true"></div>
 
-          <svg class="lanyard-svg" id="lanyardSvg" viewBox="0 0 360 560" aria-hidden="true">
-            <defs>
-              <linearGradient id="strapGradLeft" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#4A191F" />
-                <stop offset="50%" stop-color="#7C2D36" />
-                <stop offset="100%" stop-color="#581E25" />
-              </linearGradient>
-              <linearGradient id="strapGradRight" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#3D1419" />
-                <stop offset="50%" stop-color="#66232B" />
-                <stop offset="100%" stop-color="#4A191F" />
-              </linearGradient>
-            </defs>
-            <path id="strapShadow" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="26" stroke-linecap="round" />
-            <path id="strapBack" fill="none" stroke="url(#strapGradRight)" stroke-width="20" stroke-linecap="round" />
-            <path id="strapFront" fill="none" stroke="url(#strapGradLeft)" stroke-width="20" stroke-linecap="round" />
-            <path id="strapStitch" fill="none" stroke="rgba(232, 206, 150, 0.32)" stroke-width="1.5" stroke-dasharray="5 5" />
-          </svg>
+                <div class="card-top-identity">
+                  <div class="top-row-flex">
+                    <div class="school-seal" aria-hidden="true">SMK</div>
+                    <div class="card-headline">
+                      <span class="org-tag" data-i18n="cardOrgTag">KARTU PELAJAR</span>
+                      <span class="school-name">SMK MADINATULQURAN</span>
+                    </div>
+                  </div>
+                </div>
 
-          <div class="badge-rig" id="badgeRig">
-            <div class="metal-clip" aria-hidden="true">
-              <div class="clip-ring"></div>
-              <div class="clip-body"></div>
-              <div class="clip-jaw"></div>
+                <div class="junior-tag" aria-hidden="true">JUNIOR DEVELOPER</div>
+
+                <div class="photo-frame">
+                  <img
+                    id="profilePhoto"
+                    src="farhan.jpg"
+                    alt="Foto Profil Farhan"
+                  />
+                </div>
+
+                <div class="card-info">
+                  <h2 class="card-name">Farhan</h2>
+                  <p class="card-role" data-i18n="cardRole">X - REKAYASA PERANGKAT LUNAK</p>
+                  <p class="card-nis">NIS: 2425.10.084</p>
+
+                  <div class="card-divider"></div>
+
+                  <div class="card-footer-meta">
+                    <div>
+                      <span class="cf-label" data-i18n="cardYearLabel">TAHUN AJARAN</span>
+                      <span class="cf-val">2026/2027</span>
+                    </div>
+                    <div class="barcode" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- SISI BELAKANG: Info Tambahan & Tautan -->
+              <div class="student-face student-back">
+                <div class="sb-header">
+                  <span class="sb-badge">STUDENT PASS</span>
+                  <span class="sb-flip-icon">&#8634;</span>
+                </div>
+
+                <div class="sb-body">
+                  <h3 class="sb-title" data-i18n="sbTitle">Profil Singkat</h3>
+                  <p class="sb-desc" data-i18n="sbDesc">
+                    Fokus pada pengembangan Web (HTML, CSS, JS, PHP) &amp; dasar Robotika (C/C++).
+                  </p>
+
+                  <ul class="sb-list">
+                    <li>
+                      <span data-i18n="sbStatusLabel">Status</span>
+                      <strong data-i18n="sbStatusVal">Siap PKL &amp; Kolaborasi</strong>
+                    </li>
+                    <li>
+                      <span data-i18n="sbDomicileLabel">Lokasi</span>
+                      <strong>Indonesia</strong>
+                    </li>
+                  </ul>
+
+                  <a href="https://github.com/mfarhansiregar" target="_blank" rel="noreferrer" class="sb-link">
+                    GitHub Profile &rarr;
+                  </a>
+                </div>
+
+                <div class="sb-footer">
+                  <span>SMK MADINATULQURAN</span>
+                  <span>2024—2027</span>
+                </div>
+              </div>
             </div>
-
-            <article class="id-card" id="idCard" tabindex="0" role="button" aria-label="Kartu Pelajar Farhan. Tarik untuk mengayunkan kartu.">
-              <div class="card-glare" id="cardGlare" aria-hidden="true"></div>
-
-              <div class="card-top-identity">
-                <div class="top-row-flex">
-                  <div class="school-seal" aria-hidden="true">SMK</div>
-                  <div class="card-headline">
-                    <span class="org-tag" data-i18n="cardOrgTag">KARTU PELAJAR</span>
-                    <span class="school-name">SMK MADINATULQURAN</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="junior-tag" aria-hidden="true">JUNIOR DEVELOPER</div>
-
-              <!-- TEMPAT FOTO PROFIL SAYA -->
-              <div class="photo-frame">
-                <img
-                  id="profilePhoto"
-                  src="farhan.jpg"
-                  alt="Foto Profil Farhan"
-                />
-              </div>
-
-              <div class="card-info">
-                <h2 class="card-name">Farhan</h2>
-                <p class="card-role" data-i18n="cardRole">X - REKAYASA PERANGKAT LUNAK</p>
-                <p class="card-nis">NIS: 2425.10.084</p>
-
-                <div class="card-divider"></div>
-
-                <div class="card-footer-meta">
-                  <div>
-                    <span class="cf-label" data-i18n="cardYearLabel">TAHUN AJARAN</span>
-                    <span class="cf-val">2026/2027</span>
-                  </div>
-                  <div class="barcode" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bottom-metal-ring" aria-hidden="true"></div>
-            </article>
           </div>
 
-          <p class="lanyard-hint" data-i18n="lanyardHint">Tarik kartu untuk mengayunkannya</p>
+          <p class="lanyard-hint" data-i18n="lanyardHint">Klik kartu untuk membalik</p>
         </div>
       </div>
     </section>
