@@ -44,7 +44,12 @@ document.addEventListener('DOMContentLoaded', () => {
       cardOrgTag: 'KARTU PELAJAR',
       cardRole: 'X - REKAYASA PERANGKAT LUNAK',
       cardYearLabel: 'TAHUN AJARAN',
-      lanyardHint: 'Tarik kartu untuk mengayunkannya',
+      lanyardHint: 'Klik kartu untuk membalik',
+      sbTitle: 'Profil Singkat',
+      sbDesc: 'Fokus pada pengembangan Web (HTML, CSS, JS, PHP) & dasar Robotika (C/C++).',
+      sbStatusLabel: 'Status',
+      sbStatusVal: 'Siap PKL & Kolaborasi',
+      sbDomicileLabel: 'Lokasi',
       sec1Kicker: '01 / Hasil Proyek',
       sec1Title: 'Karya yang pernah dikerjakan',
       sec1Sub: 'Kumpulan tugas praktik kejuruan dan latihan mandiri. Klik gambar untuk melihat pratinjau penuh.',
@@ -127,7 +132,12 @@ document.addEventListener('DOMContentLoaded', () => {
       cardOrgTag: 'STUDENT ID CARD',
       cardRole: 'X - SOFTWARE ENGINEERING',
       cardYearLabel: 'ACADEMIC YEAR',
-      lanyardHint: 'Drag the card to swing it',
+      lanyardHint: 'Click card to flip',
+      sbTitle: 'Quick Profile',
+      sbDesc: 'Focused on Web Development (HTML, CSS, JS, PHP) & Robotics fundamentals (C/C++).',
+      sbStatusLabel: 'Status',
+      sbStatusVal: 'Open for Internship',
+      sbDomicileLabel: 'Location',
       sec1Kicker: '01 / Selected Projects',
       sec1Title: 'Works I have built',
       sec1Sub: 'A collection of vocational practical assignments and self-paced exercises. Click any image for full preview.',
@@ -327,7 +337,30 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =========================================================
-     6. KARTU MEMBER BOLAK-BALIK (3D FLIP CARD)
+     6A. KARTU PELAJAR BOLAK-BALIK DI HERO (3D FLIP)
+  ========================================================= */
+  const studentFlipCard = document.getElementById('studentFlipCard');
+  if (studentFlipCard) {
+    const toggleStudentFlip = () => {
+      const flipped = studentFlipCard.classList.toggle('is-flipped');
+      studentFlipCard.setAttribute('aria-pressed', String(flipped));
+    };
+
+    studentFlipCard.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      toggleStudentFlip();
+    });
+
+    studentFlipCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleStudentFlip();
+      }
+    });
+  }
+
+  /* =========================================================
+     6B. KARTU MEMBER BOLAK-BALIK DI KONTAK (3D FLIP)
   ========================================================= */
   const memberFlipCard = document.getElementById('memberFlipCard');
   if (memberFlipCard) {
@@ -358,7 +391,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =========================================================
-     7. EFEK CAHAYA & FISIKA KARTU PELAJAR
+     7. EFEK CAHAYA CURSOR
   ========================================================= */
   let targetMouseX = window.innerWidth * 0.5;
   let targetMouseY = window.innerHeight * 0.3;
@@ -370,162 +403,11 @@ document.addEventListener('DOMContentLoaded', () => {
     targetMouseY = e.clientY;
   }, { passive: true });
 
-  const stage = document.getElementById('lanyardStage');
-  const badgeRig = document.getElementById('badgeRig');
-  const idCard = document.getElementById('idCard');
-  const cardGlare = document.getElementById('cardGlare');
-  const strapFront = document.getElementById('strapFront');
-  const strapBack = document.getElementById('strapBack');
-  const strapShadow = document.getElementById('strapShadow');
-  const strapStitch = document.getElementById('strapStitch');
-
-  const restX = 0;
-  const restY = 112;
-  let posX = 0;
-  let posY = restY;
-  let velX = 14;
-  let velY = 0;
-
-  let tiltX = 0;
-  let tiltY = 0;
-  let targetTiltX = 0;
-  let targetTiltY = 0;
-
-  let isDragging = false;
-  let dragOffsetX = 0;
-  let dragOffsetY = 0;
-  let lastPointerX = 0;
-  let lastPointerY = 0;
-
-  const stiffness = 0.085;
-  const damping = 0.88;
-
-  if (stage && badgeRig && idCard) {
-    const onPointerDown = (e) => {
-      isDragging = true;
-      idCard.setPointerCapture(e.pointerId);
-
-      const rect = stage.getBoundingClientRect();
-      const pointerX = e.clientX - rect.left - rect.width / 2;
-      const pointerY = e.clientY - rect.top;
-
-      dragOffsetX = pointerX - posX;
-      dragOffsetY = pointerY - posY;
-      lastPointerX = pointerX;
-      lastPointerY = pointerY;
-      velX = 0;
-      velY = 0;
-    };
-
-    const onPointerMove = (e) => {
-      const rect = stage.getBoundingClientRect();
-      const pointerX = e.clientX - rect.left - rect.width / 2;
-      const pointerY = e.clientY - rect.top;
-
-      if (isDragging) {
-        const nextX = Math.max(-145, Math.min(145, pointerX - dragOffsetX));
-        const nextY = Math.max(58, Math.min(225, pointerY - dragOffsetY));
-
-        velX = (pointerX - lastPointerX) * 0.65;
-        velY = (pointerY - lastPointerY) * 0.65;
-
-        posX = nextX;
-        posY = nextY;
-        lastPointerX = pointerX;
-        lastPointerY = pointerY;
-      }
-
-      const cardRect = idCard.getBoundingClientRect();
-      const relX = (e.clientX - cardRect.left) / cardRect.width - 0.5;
-      const relY = (e.clientY - cardRect.top) / cardRect.height - 0.5;
-
-      if (Math.abs(relX) <= 0.75 && Math.abs(relY) <= 0.75) {
-        targetTiltY = relX * 16;
-        targetTiltX = -relY * 14;
-        if (cardGlare) {
-          cardGlare.style.setProperty('--glare-x', `${(relX + 0.5) * 100}%`);
-          cardGlare.style.setProperty('--glare-y', `${(relY + 0.5) * 100}%`);
-        }
-      } else {
-        targetTiltX = 0;
-        targetTiltY = 0;
-      }
-    };
-
-    const onPointerUp = (e) => {
-      if (!isDragging) return;
-      isDragging = false;
-      try {
-        idCard.releasePointerCapture(e.pointerId);
-      } catch {}
-    };
-
-    idCard.addEventListener('pointerdown', onPointerDown);
-    window.addEventListener('pointermove', onPointerMove);
-    window.addEventListener('pointerup', onPointerUp);
-
-    stage.addEventListener('pointerleave', () => {
-      if (!isDragging) {
-        targetTiltX = 0;
-        targetTiltY = 0;
-      }
-    });
-
-    idCard.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        velX += (Math.random() > 0.5 ? 1 : -1) * 18;
-        velY -= 6;
-      }
-    });
-  }
-
   function animate() {
     currentMouseX += (targetMouseX - currentMouseX) * 0.12;
     currentMouseY += (targetMouseY - currentMouseY) * 0.12;
     htmlEl.style.setProperty('--mouse-x', `${currentMouseX.toFixed(1)}px`);
     htmlEl.style.setProperty('--mouse-y', `${currentMouseY.toFixed(1)}px`);
-
-    if (stage && badgeRig && idCard) {
-      if (!isDragging) {
-        const forceX = (restX - posX) * stiffness;
-        const forceY = (restY - posY) * stiffness;
-
-        velX = (velX + forceX) * damping;
-        velY = (velY + forceY) * damping;
-
-        posX += velX;
-        posY += velY;
-      }
-
-      tiltX += (targetTiltX - tiltX) * 0.14;
-      tiltY += (targetTiltY - tiltY) * 0.14;
-
-      const swingAngle = Math.atan2(posX, posY) * (180 / Math.PI) * -0.65;
-
-      badgeRig.style.transform = `translate3d(${posX.toFixed(2)}px, ${posY.toFixed(2)}px, 0) rotate(${swingAngle.toFixed(2)}deg)`;
-      idCard.style.transform = `rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
-
-      const anchorX = 180;
-      const anchorY = 10;
-      const hookX = 180 + posX;
-      const hookY = posY + 6;
-
-      const leftTopX = anchorX - 14;
-      const rightTopX = anchorX + 14;
-      const ctrlX = anchorX + posX * 0.42;
-      const ctrlY = anchorY + (hookY - anchorY) * 0.55;
-
-      const backPath = `M ${rightTopX} ${anchorY} Q ${ctrlX + 6} ${ctrlY} ${hookX} ${hookY}`;
-      const frontPath = `M ${leftTopX} ${anchorY} Q ${ctrlX - 6} ${ctrlY} ${hookX} ${hookY}`;
-      const shadowPath = `M ${leftTopX + 4} ${anchorY + 4} Q ${ctrlX - 2} ${ctrlY + 6} ${hookX + 4} ${hookY + 4}`;
-
-      if (strapBack) strapBack.setAttribute('d', backPath);
-      if (strapFront) strapFront.setAttribute('d', frontPath);
-      if (strapShadow) strapShadow.setAttribute('d', shadowPath);
-      if (strapStitch) strapStitch.setAttribute('d', frontPath);
-    }
-
     requestAnimationFrame(animate);
   }
 
