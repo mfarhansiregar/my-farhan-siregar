@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portofolio — Farhan</title>
 
-  <!-- Favicon Tab Browser -->
-  <link rel="icon" type="image/jpeg" href="farhan.jpg" />
-  <link rel="apple-touch-icon" href="farhan.jpg" />
+  <!-- Favicon / Logo Tab Browser -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234A171E'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23F7F4EF'%3EFH%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,7 +33,8 @@
       <div class="header-controls">
         <div class="availability-pill" data-i18n="availability">Terbuka untuk kolaborasi &amp; PKL</div>
 
-        <button type="button" class="lang-toggle" id="langToggle" aria-label="Ganti Bahasa" title="Ganti Bahasa (ID / EN)">
+        <!-- Tombol Translate ID / EN di samping mode gelap -->
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Ganti Bahasa Indonesia / Inggris" title="Ganti Bahasa (ID / EN)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="2" y1="12" x2="22" y2="12"></line>
@@ -43,7 +43,7 @@
           <span id="langLabel">ID</span>
         </button>
 
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti mode tampilan" title="Mode Terang / Gelap">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti mode tampilan" title="Ganti Mode Terang / Gelap">
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -64,17 +64,16 @@
   </header>
 
   <main id="top">
-    <!-- Hero & Kartu Pelajar Bolak-Balik (Selalu Berdampingan Kiri-Kanan) -->
+    <!-- Hero & Kartu Pelajar -->
     <section class="hero-section">
       <div class="container hero-grid">
-        <!-- Kolom Kiri: Teks -->
         <div class="hero-copy">
           <p class="eyebrow" data-i18n="heroEyebrow">Siswa SMK · Rekayasa Perangkat Lunak (RPL)</p>
           <h1 class="hero-title" data-i18n-html="heroTitle">
             Merancang dan membangun web yang <em>rapi</em> dan <em>fungsional</em>.
           </h1>
           <p class="hero-desc" data-i18n="heroDesc">
-            Saya Farhan, siswa kelas X jurusan Rekayasa Perangkat Lunak di SMK Madinatulquran. Fokus utama saya adalah pengembangan antarmuka web menggunakan HTML, CSS, dan JavaScript.
+            Saya Farhan, siswa kelas X jurusan Rekayasa Perangkat Lunak di SMK Madinatulquran. Fokus utama saya adalah pengembangan antarmuka web menggunakan HTML, CSS, dan JavaScript dll.
           </p>
 
           <div class="hero-actions">
@@ -82,30 +81,94 @@
             <a href="#kontak" class="btn btn-secondary" data-i18n="btnContact">Hubungi Saya</a>
           </div>
 
-          <!-- Running Text -->
+          <!-- Running Text dengan Logo & Teks -->
           <div class="hero-marquee" aria-label="Teknologi dan alat yang digunakan">
             <div class="marquee-track">
               <div class="marquee-content">
-                <span class="tech-chip">XAMPP</span>
-                <span class="tech-chip">HTML</span>
-                <span class="tech-chip">CSS</span>
-                <span class="tech-chip">JavaScript</span>
-                <span class="tech-chip">GitHub</span>
-                <span class="tech-chip">Laragon</span>
-                <span class="tech-chip">TablePlus</span>
-                <span class="tech-chip">VS Code</span>
-                <span class="tech-chip">C / C++</span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FB7A24" d="M12 2L3 7v10l9 5 9-5V7l-9-5zm3.6 13.5h-2.1L12 13l-1.5 2.5H8.4L10.9 12 8.6 8.5h2.1l1.3 2.3 1.3-2.3h2.1L13.1 12l2.5 3.5z"/></svg>
+                  XAMPP
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E34F26" d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4zm12.8 5.2H9.3l.2 2.4h7.1l-.6 6.1-4 1.1-4-1.1-.3-3.1h2.1l.1 1.5 2.1.6 2.1-.6.2-2.4H7.5L7 6.1h10l-.2 2.1z"/></svg>
+                  HTML
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1572B6" d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4zm12.6 13.7l-4.6 1.3-4.6-1.3-.3-3.4h2.2l.2 1.7 2.5.7 2.5-.7.3-2.8H7.2l-.2-2.1h7.9l.2-2.1H6.8L6.6 6h10.8l-.8 10.7z"/></svg>
+                  CSS
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#F7DF1E"/><path fill="#1C1917" d="M10.5 16.2c0 1.4-.8 2.1-2.1 2.1-.9 0-1.6-.4-2-1.1l1.2-.7c.2.4.5.6.8.6.4 0 .7-.2.7-.9v-4.6h1.4v4.6zm3.8 2.1c-1.2 0-2-.5-2.4-1.3l1.2-.7c.3.5.7.8 1.3.8.6 0 .9-.3.9-.7 0-.5-.4-.7-1.1-1l-.4-.2c-1.1-.5-1.8-1.1-1.8-2.3 0-1.1.9-2 2.2-2 1 0 1.7.3 2.1 1.2l-1.1.7c-.2-.4-.5-.6-1-.6-.4 0-.7.3-.7.6 0 .4.3.6 1 .9l.4.2c1.3.6 2 1.1 2 2.4 0 1.3-1 2.1-2.6 2.1z"/></svg>
+                  JavaScript
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.71.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>
+                  GitHub
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#0E83CD"/><path fill="#FFFFFF" d="M8.5 7.5h2.2v7.2h5v1.8H8.5V7.5z"/></svg>
+                  Laragon
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#F5A623"/><path fill="#1C1917" d="M7 7.5h10v2h-4v7h-2v-7H7v-2zm8.5 5h1.5v1.5h1.5v1.5H17V17h-1.5v-1.5H14V14h1.5v-1.5z"/></svg>
+                  TablePlus
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#007ACC" d="M17.5 3L9.8 10.2 5.4 6.8 3.5 8l4.7 4-4.7 4 1.9 1.2 4.4-3.4 7.7 7.2 3-1.4V4.4L17.5 3zm0 4.3v9.4L12.3 12l5.2-4.7z"/></svg>
+                  VS Code
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#283593"/><path fill="#FFFFFF" d="M14.8 14.3c-.6.8-1.5 1.3-2.6 1.3-1.9 0-3.4-1.5-3.4-3.6s1.5-3.6 3.4-3.6c1.1 0 2 .5 2.6 1.3l-1.3.9c-.3-.4-.8-.7-1.3-.7-1.1 0-1.8.9-1.8 2.1s.7 2.1 1.8 2.1c.6 0 1-.3 1.3-.7l1.3.9z"/></svg>
+                  C
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#00599C"/><path fill="#FFFFFF" d="M12.6 14.2c-.5.7-1.3 1.2-2.3 1.2-1.7 0-3-1.4-3-3.4s1.3-3.4 3-3.4c1 0 1.8.5 2.3 1.2l-1.1.8c-.3-.4-.7-.6-1.2-.6-.9 0-1.6.8-1.6 2s.7 2 1.6 2c.5 0 .9-.2 1.2-.6l1.1.8zm2.3-2.7h.8v-.8h.8v.8h.8v.8h-.8v.8h-.8v-.8h-.8v-.8zm2.9 0h.8v-.8h.8v.8h.8v.8h-.8v.8h-.8v-.8h-.8v-.8z"/></svg>
+                  C++
+                </span>
               </div>
+
+              <!-- Salinan kedua agar animasi berputar mulus tanpa jeda -->
               <div class="marquee-content" aria-hidden="true">
-                <span class="tech-chip">XAMPP</span>
-                <span class="tech-chip">HTML</span>
-                <span class="tech-chip">CSS</span>
-                <span class="tech-chip">JavaScript</span>
-                <span class="tech-chip">GitHub</span>
-                <span class="tech-chip">Laragon</span>
-                <span class="tech-chip">TablePlus</span>
-                <span class="tech-chip">VS Code</span>
-                <span class="tech-chip">C / C++</span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FB7A24" d="M12 2L3 7v10l9 5 9-5V7l-9-5zm3.6 13.5h-2.1L12 13l-1.5 2.5H8.4L10.9 12 8.6 8.5h2.1l1.3 2.3 1.3-2.3h2.1L13.1 12l2.5 3.5z"/></svg>
+                  XAMPP
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E34F26" d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4zm12.8 5.2H9.3l.2 2.4h7.1l-.6 6.1-4 1.1-4-1.1-.3-3.1h2.1l.1 1.5 2.1.6 2.1-.6.2-2.4H7.5L7 6.1h10l-.2 2.1z"/></svg>
+                  HTML
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1572B6" d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4zm12.6 13.7l-4.6 1.3-4.6-1.3-.3-3.4h2.2l.2 1.7 2.5.7 2.5-.7.3-2.8H7.2l-.2-2.1h7.9l.2-2.1H6.8L6.6 6h10.8l-.8 10.7z"/></svg>
+                  CSS
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#F7DF1E"/><path fill="#1C1917" d="M10.5 16.2c0 1.4-.8 2.1-2.1 2.1-.9 0-1.6-.4-2-1.1l1.2-.7c.2.4.5.6.8.6.4 0 .7-.2.7-.9v-4.6h1.4v4.6zm3.8 2.1c-1.2 0-2-.5-2.4-1.3l1.2-.7c.3.5.7.8 1.3.8.6 0 .9-.3.9-.7 0-.5-.4-.7-1.1-1l-.4-.2c-1.1-.5-1.8-1.1-1.8-2.3 0-1.1.9-2 2.2-2 1 0 1.7.3 2.1 1.2l-1.1.7c-.2-.4-.5-.6-1-.6-.4 0-.7.3-.7.6 0 .4.3.6 1 .9l.4.2c1.3.6 2 1.1 2 2.4 0 1.3-1 2.1-2.6 2.1z"/></svg>
+                  JavaScript
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.71.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>
+                  GitHub
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#0E83CD"/><path fill="#FFFFFF" d="M8.5 7.5h2.2v7.2h5v1.8H8.5V7.5z"/></svg>
+                  Laragon
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#F5A623"/><path fill="#1C1917" d="M7 7.5h10v2h-4v7h-2v-7H7v-2zm8.5 5h1.5v1.5h1.5v1.5H17V17h-1.5v-1.5H14V14h1.5v-1.5z"/></svg>
+                  TablePlus
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#007ACC" d="M17.5 3L9.8 10.2 5.4 6.8 3.5 8l4.7 4-4.7 4 1.9 1.2 4.4-3.4 7.7 7.2 3-1.4V4.4L17.5 3zm0 4.3v9.4L12.3 12l5.2-4.7z"/></svg>
+                  VS Code
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#283593"/><path fill="#FFFFFF" d="M14.8 14.3c-.6.8-1.5 1.3-2.6 1.3-1.9 0-3.4-1.5-3.4-3.6s1.5-3.6 3.4-3.6c1.1 0 2 .5 2.6 1.3l-1.3.9c-.3-.4-.8-.7-1.3-.7-1.1 0-1.8.9-1.8 2.1s.7 2.1 1.8 2.1c.6 0 1-.3 1.3-.7l1.3.9z"/></svg>
+                  C
+                </span>
+                <span class="tech-chip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#00599C"/><path fill="#FFFFFF" d="M12.6 14.2c-.5.7-1.3 1.2-2.3 1.2-1.7 0-3-1.4-3-3.4s1.3-3.4 3-3.4c1 0 1.8.5 2.3 1.2l-1.1.8c-.3-.4-.7-.6-1.2-.6-.9 0-1.6.8-1.6 2s.7 2 1.6 2c.5 0 .9-.2 1.2-.6l1.1.8zm2.3-2.7h.8v-.8h.8v.8h.8v.8h-.8v.8h-.8v-.8h-.8v-.8zm2.9 0h.8v-.8h.8v.8h.8v.8h-.8v.8h-.8v-.8h-.8v-.8z"/></svg>
+                  C++
+                </span>
               </div>
             </div>
           </div>
@@ -117,7 +180,7 @@
             </div>
             <div>
               <span class="meta-label" data-i18n="metaFocusLabel">Fokus</span>
-              <span class="meta-value">Frontend, Backend &amp; Robotik</span>
+              <span class="meta-value">Frontend, Backend Web &amp; Robotik</span>
             </div>
             <div>
               <span class="meta-label" data-i18n="metaBatchLabel">Angkatan</span>
@@ -126,90 +189,85 @@
           </div>
         </div>
 
-        <!-- Kolom Kanan: Kartu Pelajar Bolak-Balik -->
-        <div class="hero-card-col">
-          <div class="student-flip-stage">
-            <div
-              class="student-flip-card"
-              id="studentFlipCard"
-              tabindex="0"
-              role="button"
-              aria-pressed="false"
-              aria-label="Kartu Pelajar Farhan. Klik untuk membalik kartu."
-            >
-              <!-- SISI DEPAN -->
-              <article class="student-face student-front">
-                <div class="card-top-identity">
+        <!-- Kartu Pelajar Interaktif -->
+        <div class="lanyard-stage" id="lanyardStage" aria-label="Kartu identitas pelajar Farhan">
+          <div class="anchor-mount" aria-hidden="true">
+            <div class="anchor-screw"></div>
+          </div>
+
+          <svg class="lanyard-svg" id="lanyardSvg" viewBox="0 0 360 560" aria-hidden="true">
+            <defs>
+              <linearGradient id="strapGradLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#4A191F" />
+                <stop offset="50%" stop-color="#7C2D36" />
+                <stop offset="100%" stop-color="#581E25" />
+              </linearGradient>
+              <linearGradient id="strapGradRight" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3D1419" />
+                <stop offset="50%" stop-color="#66232B" />
+                <stop offset="100%" stop-color="#4A191F" />
+              </linearGradient>
+            </defs>
+            <path id="strapShadow" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="26" stroke-linecap="round" />
+            <path id="strapBack" fill="none" stroke="url(#strapGradRight)" stroke-width="20" stroke-linecap="round" />
+            <path id="strapFront" fill="none" stroke="url(#strapGradLeft)" stroke-width="20" stroke-linecap="round" />
+            <path id="strapStitch" fill="none" stroke="rgba(232, 206, 150, 0.32)" stroke-width="1.5" stroke-dasharray="5 5" />
+          </svg>
+
+          <div class="badge-rig" id="badgeRig">
+            <div class="metal-clip" aria-hidden="true">
+              <div class="clip-ring"></div>
+              <div class="clip-body"></div>
+              <div class="clip-jaw"></div>
+            </div>
+
+            <article class="id-card" id="idCard" tabindex="0" role="button" aria-label="Kartu Pelajar Farhan. Tarik untuk mengayunkan kartu.">
+              <div class="card-glare" id="cardGlare" aria-hidden="true"></div>
+
+              <div class="card-top-identity">
+                <div class="top-row-flex">
                   <div class="school-seal" aria-hidden="true">SMK</div>
                   <div class="card-headline">
                     <span class="org-tag" data-i18n="cardOrgTag">KARTU PELAJAR</span>
                     <span class="school-name">SMK MADINATULQURAN</span>
                   </div>
                 </div>
+              </div>
 
-                <div class="junior-tag">JUNIOR DEVELOPER</div>
+              <div class="junior-tag" aria-hidden="true">JUNIOR DEVELOPER</div>
 
-                <div class="photo-frame">
-                  <img id="profilePhoto" src="farhan.jpg" alt="Foto Profil Farhan" />
-                </div>
+              <!-- TEMPAT FOTO PROFIL SAYA -->
+              <div class="photo-frame">
+                <img
+                  id="profilePhoto"
+                  src="farhan.jpg"
+                  alt="Foto Profil Farhan"
+                />
+              </div>
 
-                <div class="card-info">
-                  <h2 class="card-name">Farhan</h2>
-                  <p class="card-role" data-i18n="cardRole">X - REKAYASA PERANGKAT LUNAK</p>
-                  <p class="card-nis">NIS: 2425.10.084</p>
+              <div class="card-info">
+                <h2 class="card-name">Farhan</h2>
+                <p class="card-role" data-i18n="cardRole">X - REKAYASA PERANGKAT LUNAK</p>
+                <p class="card-nis">NIS: 2425.10.084</p>
 
-                  <div class="card-divider"></div>
+                <div class="card-divider"></div>
 
-                  <div class="card-footer-meta">
-                    <div>
-                      <span class="cf-label" data-i18n="cardYearLabel">TAHUN AJARAN</span>
-                      <span class="cf-val">2026/2027</span>
-                    </div>
-                    <div class="barcode" aria-hidden="true">
-                      <span></span><span></span><span></span><span></span><span></span><span></span>
-                    </div>
+                <div class="card-footer-meta">
+                  <div>
+                    <span class="cf-label" data-i18n="cardYearLabel">TAHUN AJARAN</span>
+                    <span class="cf-val">2026/2027</span>
+                  </div>
+                  <div class="barcode" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
                   </div>
                 </div>
-              </article>
-
-              <!-- SISI BELAKANG -->
-              <div class="student-face student-back">
-                <div class="sb-header">
-                  <span class="sb-badge">STUDENT PASS</span>
-                  <span class="sb-flip-icon">&#8634;</span>
-                </div>
-
-                <div class="sb-body">
-                  <h3 class="sb-title" data-i18n="sbTitle">Profil Singkat</h3>
-                  <p class="sb-desc" data-i18n="sbDesc">
-                    Fokus pada pengembangan Web (HTML, CSS, JS, PHP) &amp; dasar Robotika (C/C++).
-                  </p>
-
-                  <ul class="sb-list">
-                    <li>
-                      <span data-i18n="sbStatusLabel">Status</span>
-                      <strong data-i18n="sbStatusVal">Siap PKL &amp; Kolaborasi</strong>
-                    </li>
-                    <li>
-                      <span data-i18n="sbDomicileLabel">Lokasi</span>
-                      <strong>Indonesia</strong>
-                    </li>
-                  </ul>
-
-                  <a href="https://github.com/mfarhansiregar" target="_blank" rel="noreferrer" class="sb-link">
-                    GitHub &rarr;
-                  </a>
-                </div>
-
-                <div class="sb-footer">
-                  <span>SMK MQ</span>
-                  <span>2024—2027</span>
-                </div>
               </div>
-            </div>
+
+              <div class="bottom-metal-ring" aria-hidden="true"></div>
+            </article>
           </div>
 
-          <p class="lanyard-hint" data-i18n="lanyardHint">Klik kartu untuk membalik</p>
+          <p class="lanyard-hint" data-i18n="lanyardHint">Tarik kartu untuk mengayunkannya</p>
         </div>
       </div>
     </section>
@@ -235,10 +293,16 @@
         </div>
 
         <div class="projects-grid" id="projectsGrid">
+          <!-- Proyek 1 -->
           <article class="project-card" data-category="web">
             <div class="project-media">
-              <img class="zoomable-img" src="jam.png" alt="Jam Masjid Digital" />
+              <img
+                class="zoomable-img"
+                src="jam.png"
+                alt="Jam Masjid Digital"
+              />
             </div>
+
             <div class="project-body">
               <div class="project-meta">
                 <span data-i18n="proj1Meta">Jam Masjid · 2024</span>
@@ -255,10 +319,16 @@
             </div>
           </article>
 
+          <!-- Proyek 2 -->
           <article class="project-card" data-category="app">
             <div class="project-media">
-              <img class="zoomable-img" src="agri.png" alt="AgriSmart" />
+              <img
+                class="zoomable-img"
+                src="agri.png"
+                alt="AgriSmart"
+              />
             </div>
+
             <div class="project-body">
               <div class="project-meta">
                 <span data-i18n="proj2Meta">AgriSmart · 2026</span>
@@ -275,10 +345,16 @@
             </div>
           </article>
 
+          <!-- Proyek 3 -->
           <article class="project-card" data-category="ui">
             <div class="project-media">
-              <img class="zoomable-img" src="catalog.png" alt="Katalog Top Up Online" />
+              <img
+                class="zoomable-img"
+                src="catalog.png"
+                alt="Katalog Top Up Online"
+              />
             </div>
+
             <div class="project-body">
               <div class="project-meta">
                 <span data-i18n="proj3Meta">Proyek Kelas · 2025</span>
@@ -295,10 +371,16 @@
             </div>
           </article>
 
+          <!-- Proyek 4 -->
           <article class="project-card" data-category="web">
             <div class="project-media">
-              <img class="zoomable-img" src="assets/proyek-4.jpg" alt="Coming Soon" />
+              <img
+                class="zoomable-img"
+                src="assets/proyek-4.jpg"
+                alt="Coming Soon"
+              />
             </div>
+
             <div class="project-body">
               <div class="project-meta">
                 <span data-i18n="proj4Meta">Coming Soon</span>
@@ -332,10 +414,16 @@
         </div>
 
         <div class="awards-grid">
+          <!-- Penghargaan 1 -->
           <article class="award-card">
             <div class="award-media">
-              <img class="zoomable-img" src="dicoding.png" alt="Belajar Dasar Pemrograman Web" />
+              <img
+                class="zoomable-img"
+                src="dicoding.png"
+                alt="Belajar Dasar Pemrograman Web"
+              />
             </div>
+
             <div class="award-body">
               <div class="award-badge-row">
                 <span class="award-pill" data-i18n="award1Pill">Sertifikat</span>
@@ -347,10 +435,16 @@
             </div>
           </article>
 
+          <!-- Penghargaan 2 -->
           <article class="award-card">
             <div class="award-media">
-              <img class="zoomable-img" src="google.png" alt="Belajar Merancang Tampilan Halaman Aplikasi" />
+              <img
+                class="zoomable-img"
+                src="google.png"
+                alt="Belajar Merancang Tampilan Halaman Aplikasi"
+              />
             </div>
+
             <div class="award-body">
               <div class="award-badge-row">
                 <span class="award-pill" data-i18n="award2Pill">Sertifikasi</span>
@@ -362,10 +456,16 @@
             </div>
           </article>
 
+          <!-- Penghargaan 3 -->
           <article class="award-card">
             <div class="award-media">
-              <img class="zoomable-img" src="academy.png" alt="Belajar Dasar Pemrograman JavaScript" />
+              <img
+                class="zoomable-img"
+                src="academy.png"
+                alt="Belajar Dasar Pemrograman JavaScript"
+              />
             </div>
+
             <div class="award-body">
               <div class="award-badge-row">
                 <span class="award-pill" data-i18n="award3Pill">Sertifikat</span>
@@ -380,7 +480,7 @@
       </div>
     </section>
 
-    <!-- 03 / Tentang & 04 / Bahasa IT -->
+    <!-- 03 / Tentang & 04 / Bahasa IT yang Dikuasai -->
     <section id="tentang" class="section">
       <div class="container about-grid">
         <div>
@@ -464,7 +564,7 @@
             </p>
 
             <!-- Kartu Nama Interaktif 3D Bolak-Balik -->
-            <div class="member-flip-stage">
+            <div class="member-flip-stage" id="memberFlipStage">
               <div
                 class="member-flip-card"
                 id="memberFlipCard"
@@ -473,8 +573,31 @@
                 aria-pressed="false"
                 aria-label="Kartu Nama Farhan. Klik untuk membalik kartu."
               >
-                <!-- SISI DEPAN -->
+                <!-- SISI DEPAN: Warna Burgundy -->
                 <div class="member-face member-front">
+                  <div class="member-glare" aria-hidden="true"></div>
+
+                  <svg class="member-geo-svg" viewBox="0 0 420 260" fill="none" aria-hidden="true">
+                    <path d="M196 58 L201 74 L205 68 L211 73 L213 71 L207 66 L212 63 Z" stroke="#D8A77A" stroke-width="1.2" />
+                    <rect x="282" y="26" width="38" height="38" stroke="#D8A77A" stroke-width="1.2" />
+                    <line x1="282" y1="26" x2="320" y2="64" stroke="#D8A77A" stroke-width="1.1" />
+                    <line x1="320" y1="26" x2="282" y2="64" stroke="#D8A77A" stroke-width="1.1" />
+                    <rect x="279.5" y="23.5" width="5" height="5" fill="#4A171E" stroke="#D8A77A" stroke-width="1.2" />
+                    <rect x="317.5" y="23.5" width="5" height="5" fill="#4A171E" stroke="#D8A77A" stroke-width="1.2" />
+                    <rect x="279.5" y="61.5" width="5" height="5" fill="#4A171E" stroke="#D8A77A" stroke-width="1.2" />
+                    <rect x="317.5" y="61.5" width="5" height="5" fill="#4A171E" stroke="#D8A77A" stroke-width="1.2" />
+                    <path d="M274 96 L266 101 L274 106 M288 96 L296 101 L288 106 M284 94 L278 108" stroke="#D8A77A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M236 124 Q236 136 248 136 Q236 136 236 148 Q236 136 224 136 Q236 136 236 124 Z" stroke="#D8A77A" stroke-width="1.2" />
+                    <path d="M282 152 A56 56 0 0 0 338 208" stroke="#D8A77A" stroke-width="1.2" />
+                    <rect x="279.5" y="149.5" width="5" height="5" fill="#4A171E" stroke="#D8A77A" stroke-width="1.2" />
+                    <rect x="335.5" y="205.5" width="5" height="5" fill="#4A171E" stroke="#D8A77A" stroke-width="1.2" />
+                    <path d="M395 25 A40 40 0 1 0 395 105 V86 A21 21 0 1 1 395 44 Z" stroke="#B67B66" stroke-width="1.2" />
+                    <path d="M342 110 A40 40 0 0 0 342 190 V171 A21 21 0 0 1 342 129 Z" stroke="#B67B66" stroke-width="1.2" />
+                    <path d="M395 110 A40 40 0 1 0 395 190 V171 A21 21 0 1 1 395 129 Z" stroke="#B67B66" stroke-width="1.2" />
+                    <rect x="348" y="0" width="48" height="16" stroke="#B67B66" stroke-width="1.2" />
+                    <rect x="348" y="198" width="48" height="18" stroke="#B67B66" stroke-width="1.2" />
+                  </svg>
+
                   <div class="mx-logo-row">
                     <span class="mx-big">FH</span>
                     <span class="mx-sub">PORTFOLIO<br />CARD</span>
@@ -482,15 +605,15 @@
 
                   <div class="mx-front-bottom">
                     <div class="mx-holder-name">FARHAN</div>
-                    <span class="mx-flip-cue" data-i18n-html="cardFlipFront">Klik untuk balik &#8635;</span>
+                    <span class="mx-flip-cue" data-i18n-html="cardFlipFront">Klik untuk balik &circlearrowright;</span>
                   </div>
                 </div>
 
-                <!-- SISI BELAKANG -->
+                <!-- SISI BELAKANG: Info Kontak & Tautan -->
                 <div class="member-face member-back">
                   <div class="mx-back-top">
                     <span class="mx-back-tag">CONTACT CARD · 2026</span>
-                    <span class="mx-back-flip" data-i18n-html="cardFlipBack">Balik &#8634;</span>
+                    <span class="mx-back-flip" data-i18n-html="cardFlipBack">Balik &circlearrowleft;</span>
                   </div>
 
                   <div class="mx-back-body">
@@ -543,7 +666,7 @@
     </div>
   </footer>
 
-  <!-- Modal Lightbox -->
+  <!-- Modal Lightbox Pratinjau Gambar -->
   <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Pratinjau gambar diperbesar" hidden>
     <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
     <figure class="lightbox-content">
