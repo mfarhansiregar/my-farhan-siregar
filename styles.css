@@ -1491,3 +1491,62 @@ body {
     font-size: 0.82rem;
   }
 }
+/* =========================================================
+   RESPONSIF HP & IPAD (ANTI OVERFLOW & RAPI DI SEMUA LAYAR)
+========================================================= */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.id-card {
+  touch-action: none; /* Mencegah layar ikut ter-scroll saat menarik kartu di HP/iPad */
+}
+
+/* Tablet & iPad (<= 1024px) */
+@media (max-width: 1024px) {
+  .hero-grid,
+  .about-grid,
+  .contact-card {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .lanyard-stage {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+}
+
+/* HP & Layar Kecil (<= 768px) */
+@media (max-width: 768px) {
+  .nav-links,
+  .availability-pill {
+    display: none; /* Menyembunyikan menu & badge panjang agar header HP tetap bersih */
+  }
+
+  .hero-title {
+    font-size: clamp(2.1rem, 8vw, 2.8rem);
+  }
+
+  .hero-meta {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .projects-grid,
+  .awards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .member-flip-stage,
+  .member-flip-card {
+    width: 100%;
+    max-width: 360px;
+    height: 225px;
+  }
+
+  .contact-card {
+    padding: 1.5rem;
+  }
+}
